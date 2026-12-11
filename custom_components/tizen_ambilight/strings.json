@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to TizenAmbilight",
+        "description": "Enter the IP address and HTTP API port of your Samsung TV running TizenAmbilight.",
+        "data": {
+          "host": "TV IP Address / Hostname",
+          "port": "API Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the TizenAmbilight HTTP API.",
+      "invalid_response": "The device did not return a valid TizenAmbilight response."
+    },
+    "abort": {
+      "already_configured": "This TV is already configured."
+    }
+  }
+}

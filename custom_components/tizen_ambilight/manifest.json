@@ -1,0 +1,12 @@
+{
+  "domain": "tizen_ambilight",
+  "name": "TizenAmbilight",
+  "codeowners": ["@vitals5"],
+  "config_flow": true,
+  "documentation": "https://github.com/vitals5/ha-tizen-ambilight",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/vitals5/ha-tizen-ambilight/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
