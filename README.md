@@ -21,8 +21,8 @@
 
 ---
 
-> [!IMPORTANT]
-> **Repository Status:** This repository currently contains the complete **HACS & Home Assistant 2026.3+ scaffold**, custom `brand/` assets, CI workflows (`hassfest` & `hacs/action`), and the full technical specification in **[LASTENHEFT.md](LASTENHEFT.md)** ready for implementation.
+> [!NOTE]
+> **Full Implementation Ready:** This integration implements the complete Home Assistant 2026.3+ specification defined in **[LASTENHEFT.md](LASTENHEFT.md)** with full entity coverage, services, diagnostics, English & German translations, and automated tests.
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@
 
 ---
 
-## Features (Planned per [LASTENHEFT.md](LASTENHEFT.md))
+## Features
 
 * **Zero external scripts:** Communicates directly with `http://<tv-ip>:8765` over your LAN (`local_polling`).
 * **Full WLED & LED geometry control:**

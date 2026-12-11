@@ -1,0 +1,38 @@
+set_config:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: tizen_ambilight
+    settings:
+      required: true
+      example:
+        bandPx: 30
+        bars: 1
+        barRows: 1
+        gamma: 1.4
+        saturation: 1.3
+      selector:
+        object: {}
+
+send_action:
+  fields:
+    entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: tizen_ambilight
+    action:
+      required: true
+      example: "blackout"
+      selector:
+        select:
+          options:
+            - "pause"
+            - "run"
+            - "test_on"
+            - "test_off"
+            - "blackout"
+            - "reset_config"
+          translation_key: action

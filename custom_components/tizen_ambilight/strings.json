@@ -3,19 +3,380 @@
     "step": {
       "user": {
         "title": "Connect to TizenAmbilight",
-        "description": "Enter the IP address and HTTP API port of your Samsung TV running TizenAmbilight.",
+        "description": "Enter the IP address, HTTP API port, and polling interval for your Samsung TV running TizenAmbilight.",
         "data": {
-          "host": "TV IP Address / Hostname",
-          "port": "API Port"
+          "host": "TV IP address or hostname",
+          "port": "API port",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "host": "Local IPv4 address or hostname of the Samsung Tizen TV",
+          "port": "Embedded TizenAmbilight REST API port (default 8765)",
+          "scan_interval": "How often Home Assistant polls TV status and config (2 to 60 seconds)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure TizenAmbilight",
+        "description": "Update the connection details for your Samsung TV running TizenAmbilight.",
+        "data": {
+          "host": "TV IP address or hostname",
+          "port": "API port",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "host": "Updated local IPv4 address or hostname of the Samsung Tizen TV",
+          "port": "Embedded TizenAmbilight REST API port (default 8765)",
+          "scan_interval": "How often Home Assistant polls TV status and config (2 to 60 seconds)"
         }
       }
     },
     "error": {
       "cannot_connect": "Failed to connect to the TizenAmbilight HTTP API.",
-      "invalid_response": "The device did not return a valid TizenAmbilight response."
+      "invalid_response": "The device did not return a valid TizenAmbilight response.",
+      "unknown": "Unexpected error while connecting to TizenAmbilight."
     },
     "abort": {
-      "already_configured": "This TV is already configured."
+      "already_configured": "This TV is already configured.",
+      "reconfigure_successful": "TizenAmbilight connection updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TizenAmbilight Options",
+        "description": "Configure the polling interval for status and settings updates.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "scan_interval": "How often Home Assistant polls TV status and config (2 to 60 seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "bars_detected": {
+        "name": "Black bars detected"
+      },
+      "capture_healthy": {
+        "name": "Capture healthy"
+      }
+    },
+    "button": {
+      "blackout": {
+        "name": "Blackout LEDs"
+      },
+      "reset_config": {
+        "name": "Reset settings to defaults"
+      }
+    },
+    "number": {
+      "band_px": {
+        "name": "Border width"
+      },
+      "band_frac": {
+        "name": "Relative border width"
+      },
+      "led_count": {
+        "name": "Total LED count"
+      },
+      "leds_top": {
+        "name": "Top LEDs"
+      },
+      "leds_right": {
+        "name": "Right LEDs"
+      },
+      "leds_bottom": {
+        "name": "Bottom LEDs"
+      },
+      "leds_left": {
+        "name": "Left LEDs"
+      },
+      "map_offset": {
+        "name": "LED start offset"
+      },
+      "wled_port": {
+        "name": "WLED UDP port"
+      },
+      "wled_timeout": {
+        "name": "WLED DRGB timeout"
+      },
+      "saturation": {
+        "name": "Color saturation"
+      },
+      "gamma": {
+        "name": "Manual gamma"
+      },
+      "gamma_min": {
+        "name": "Adaptive gamma minimum"
+      },
+      "gamma_max": {
+        "name": "Adaptive gamma maximum"
+      },
+      "adapt_tau": {
+        "name": "Adaptive gamma time constant"
+      },
+      "gain": {
+        "name": "Output gain"
+      },
+      "black": {
+        "name": "Black threshold"
+      },
+      "floor": {
+        "name": "Minimum ambient floor"
+      },
+      "alpha": {
+        "name": "Temporal smoothing (alpha)"
+      },
+      "alpha_fast": {
+        "name": "Fast scene-cut smoothing"
+      },
+      "alpha_cut": {
+        "name": "Scene-cut delta threshold"
+      },
+      "spatial": {
+        "name": "Spatial neighbor blend"
+      },
+      "punch": {
+        "name": "Scene-cut brightness punch"
+      },
+      "punch_frames": {
+        "name": "Punch decay duration"
+      },
+      "peak": {
+        "name": "HDR reference white"
+      },
+      "chroma_fade_lo": {
+        "name": "Shadow chroma fade low"
+      },
+      "chroma_fade_hi": {
+        "name": "Shadow chroma fade high"
+      },
+      "bar_thresh": {
+        "name": "Black-bar luma threshold"
+      },
+      "bar_hold": {
+        "name": "Black-bar hysteresis"
+      },
+      "stale_ms": {
+        "name": "Still-picture fade delay"
+      },
+      "stale_level": {
+        "name": "Still-picture target brightness"
+      },
+      "target_fps": {
+        "name": "Target capture FPS"
+      },
+      "zone_sample": {
+        "name": "Zone pixel stride"
+      },
+      "white_r": {
+        "name": "White balance red"
+      },
+      "white_g": {
+        "name": "White balance green"
+      },
+      "white_b": {
+        "name": "White balance blue"
+      },
+      "ppi_zones": {
+        "name": "DRM fallback sample zones"
+      },
+      "ppi_settle_ms": {
+        "name": "DRM fallback settle delay"
+      }
+    },
+    "select": {
+      "map_reverse": {
+        "name": "LED direction",
+        "state": {
+          "clockwise": "Clockwise",
+          "counter_clockwise": "Counter-clockwise"
+        }
+      },
+      "hdr_mode": {
+        "name": "HDR mode",
+        "state": {
+          "sdr_bt709": "SDR (BT.709)",
+          "hdr_pq": "HDR (PQ)",
+          "auto": "Auto"
+        }
+      },
+      "signal_range": {
+        "name": "Signal range",
+        "state": {
+          "auto": "Auto",
+          "full": "Full (0-255)",
+          "limited": "Limited (16-235)"
+        }
+      },
+      "capture_backend": {
+        "name": "Capture backend",
+        "state": {
+          "video_plane": "Video plane",
+          "ppi": "DRM hardware sampler (PPI)",
+          "file": "File capture"
+        }
+      }
+    },
+    "sensor": {
+      "window_fps": {
+        "name": "Capture FPS"
+      },
+      "capture_ok": {
+        "name": "Successful captures"
+      },
+      "capture_fail": {
+        "name": "Failed captures"
+      },
+      "consecutive_fail": {
+        "name": "Consecutive capture failures"
+      },
+      "mean_capture_ms": {
+        "name": "Mean capture duration"
+      },
+      "wled_sent_ok": {
+        "name": "WLED packets sent"
+      },
+      "wled_sent_fail": {
+        "name": "WLED packets failed"
+      },
+      "zone_count": {
+        "name": "Active zones"
+      },
+      "active_band_px": {
+        "name": "Active border depth"
+      },
+      "zone_layout": {
+        "name": "Zone layout"
+      },
+      "backend_active": {
+        "name": "Active capture backend"
+      },
+      "signal_info": {
+        "name": "Signal detection"
+      },
+      "power_state": {
+        "name": "TV power state"
+      },
+      "last_status": {
+        "name": "Last capture status"
+      },
+      "active_bars": {
+        "name": "Active picture bounds"
+      },
+      "uptime": {
+        "name": "App uptime"
+      }
+    },
+    "switch": {
+      "output_enabled": {
+        "name": "Ambilight output"
+      },
+      "test_pattern": {
+        "name": "4-edge test pattern"
+      },
+      "paused": {
+        "name": "Pause capture"
+      },
+      "bars": {
+        "name": "Black-bar detection"
+      },
+      "bar_rows": {
+        "name": "Letterbox bar detection"
+      },
+      "edge_top": {
+        "name": "Top edge active"
+      },
+      "edge_right": {
+        "name": "Right edge active"
+      },
+      "edge_bottom": {
+        "name": "Bottom edge active"
+      },
+      "edge_left": {
+        "name": "Left edge active"
+      },
+      "adaptive_gamma": {
+        "name": "Adaptive gamma"
+      },
+      "hdr_linear": {
+        "name": "Linear-light HDR pipeline"
+      },
+      "gamut": {
+        "name": "BT.2020 to BT.709 gamut mapping"
+      }
+    },
+    "text": {
+      "wled_ip": {
+        "name": "WLED IP address"
+      }
+    }
+  },
+  "services": {
+    "set_config": {
+      "name": "Set configuration",
+      "description": "Atomically update one or more flat TizenAmbilight configuration keys on the TV and persist them to settings.json.",
+      "fields": {
+        "entry_id": {
+          "name": "TizenAmbilight device",
+          "description": "Optional integration entry when multiple TVs are configured."
+        },
+        "settings": {
+          "name": "Settings",
+          "description": "Flat key-value object of primitive configuration parameters (string, number, or boolean)."
+        }
+      }
+    },
+    "send_action": {
+      "name": "Send action",
+      "description": "Trigger an immediate control action on the TizenAmbilight TV app.",
+      "fields": {
+        "entry_id": {
+          "name": "TizenAmbilight device",
+          "description": "Optional integration entry when multiple TVs are configured."
+        },
+        "action": {
+          "name": "Action",
+          "description": "Action to execute on the TV app."
+        }
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "pause": "Pause capture",
+        "run": "Resume capture",
+        "test_on": "Enable 4-edge test pattern",
+        "test_off": "Disable 4-edge test pattern",
+        "blackout": "Blackout LEDs",
+        "reset_config": "Reset settings to defaults"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Failed to connect to TizenAmbilight: {error}"
+    },
+    "api_error": {
+      "message": "TizenAmbilight API error: {error}"
+    },
+    "entry_not_found": {
+      "message": "TizenAmbilight entry {entry_id} was not found or is not loaded."
+    },
+    "no_active_entry": {
+      "message": "No loaded TizenAmbilight integration entry is available."
+    },
+    "multiple_entries": {
+      "message": "Multiple TizenAmbilight entries are loaded; please specify entry_id."
+    },
+    "invalid_settings": {
+      "message": "Invalid TizenAmbilight settings payload: {error}"
+    },
+    "invalid_ipv4": {
+      "message": "\"{value}\" is not a valid IPv4 address."
     }
   }
 }

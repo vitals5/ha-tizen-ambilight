@@ -3,19 +3,380 @@
     "step": {
       "user": {
         "title": "Mit TizenAmbilight verbinden",
-        "description": "Gib die IP-Adresse und den HTTP-API-Port deines Samsung-TVs mit laufendem TizenAmbilight ein.",
+        "description": "Gib die IP-Adresse, den HTTP-API-Port und das Abfrageintervall deines Samsung-TVs mit laufendem TizenAmbilight ein.",
         "data": {
-          "host": "TV IP-Adresse / Hostname",
-          "port": "API-Port"
+          "host": "TV IP-Adresse oder Hostname",
+          "port": "API-Port",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "host": "Lokale IPv4-Adresse oder Hostname des Samsung Tizen-TVs",
+          "port": "Port der eingebetteten TizenAmbilight REST-API (Standard 8765)",
+          "scan_interval": "Wie oft Home Assistant Status und Konfiguration abfragt (2 bis 60 Sekunden)"
+        }
+      },
+      "reconfigure": {
+        "title": "TizenAmbilight neu konfigurieren",
+        "description": "Aktualisiere die Verbindungsdaten deines Samsung-TVs mit laufendem TizenAmbilight.",
+        "data": {
+          "host": "TV IP-Adresse oder Hostname",
+          "port": "API-Port",
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "host": "Neue lokale IPv4-Adresse oder Hostname des Samsung Tizen-TVs",
+          "port": "Port der eingebetteten TizenAmbilight REST-API (Standard 8765)",
+          "scan_interval": "Wie oft Home Assistant Status und Konfiguration abfragt (2 bis 60 Sekunden)"
         }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zur TizenAmbilight HTTP-API fehlgeschlagen.",
-      "invalid_response": "Das Gerät hat keine gültige TizenAmbilight-Antwort geliefert."
+      "invalid_response": "Das Gerät hat keine gültige TizenAmbilight-Antwort geliefert.",
+      "unknown": "Unerwarteter Fehler bei der Verbindung zu TizenAmbilight."
     },
     "abort": {
-      "already_configured": "Dieser Fernseher ist bereits eingerichtet."
+      "already_configured": "Dieser Fernseher ist bereits eingerichtet.",
+      "reconfigure_successful": "TizenAmbilight-Verbindung erfolgreich aktualisiert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TizenAmbilight-Optionen",
+        "description": "Konfiguriere das Abfrageintervall für Status- und Konfigurationsdaten.",
+        "data": {
+          "scan_interval": "Abfrageintervall (Sekunden)"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft Home Assistant Status und Konfiguration abfragt (2 bis 60 Sekunden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "bars_detected": {
+        "name": "Schwarzbalken erkannt"
+      },
+      "capture_healthy": {
+        "name": "Capture aktiv"
+      }
+    },
+    "button": {
+      "blackout": {
+        "name": "LEDs ausschalten (Blackout)"
+      },
+      "reset_config": {
+        "name": "Einstellungen zurücksetzen"
+      }
+    },
+    "number": {
+      "band_px": {
+        "name": "Randbreite"
+      },
+      "band_frac": {
+        "name": "Relative Randbreite"
+      },
+      "led_count": {
+        "name": "Gesamt-LED-Anzahl"
+      },
+      "leds_top": {
+        "name": "LEDs oben"
+      },
+      "leds_right": {
+        "name": "LEDs rechts"
+      },
+      "leds_bottom": {
+        "name": "LEDs unten"
+      },
+      "leds_left": {
+        "name": "LEDs links"
+      },
+      "map_offset": {
+        "name": "Start-LED-Offset"
+      },
+      "wled_port": {
+        "name": "WLED UDP-Port"
+      },
+      "wled_timeout": {
+        "name": "WLED DRGB-Timeout"
+      },
+      "saturation": {
+        "name": "Farbsättigung"
+      },
+      "gamma": {
+        "name": "Manuelles Gamma"
+      },
+      "gamma_min": {
+        "name": "Adaptives Gamma Minimum"
+      },
+      "gamma_max": {
+        "name": "Adaptives Gamma Maximum"
+      },
+      "adapt_tau": {
+        "name": "Adaptives Gamma Zeitkonstante"
+      },
+      "gain": {
+        "name": "Ausgangsverstärkung"
+      },
+      "black": {
+        "name": "Schwarz-Schwelle"
+      },
+      "floor": {
+        "name": "Mindest-Grundhelligkeit"
+      },
+      "alpha": {
+        "name": "Zeitliche Glättung (Alpha)"
+      },
+      "alpha_fast": {
+        "name": "Schnelle Glättung bei Szenenschnitt"
+      },
+      "alpha_cut": {
+        "name": "Szenenschnitt-Schwelle"
+      },
+      "spatial": {
+        "name": "Räumliche Kanten-Überblendung"
+      },
+      "punch": {
+        "name": "Szenenwechsel-Punch"
+      },
+      "punch_frames": {
+        "name": "Punch-Abklingdauer"
+      },
+      "peak": {
+        "name": "HDR-Referenzweiß"
+      },
+      "chroma_fade_lo": {
+        "name": "Schatten-Chroma-Fade Minimum"
+      },
+      "chroma_fade_hi": {
+        "name": "Schatten-Chroma-Fade Maximum"
+      },
+      "bar_thresh": {
+        "name": "Schwarzbalken-Luma-Schwelle"
+      },
+      "bar_hold": {
+        "name": "Schwarzbalken-Hysterese"
+      },
+      "stale_ms": {
+        "name": "Standbild-Ausblendzeit"
+      },
+      "stale_level": {
+        "name": "Standbild-Zielhelligkeit"
+      },
+      "target_fps": {
+        "name": "Ziel-Capture-FPS"
+      },
+      "zone_sample": {
+        "name": "Zonen-Pixel-Schrittweite"
+      },
+      "white_r": {
+        "name": "Weißabgleich Rot"
+      },
+      "white_g": {
+        "name": "Weißabgleich Grün"
+      },
+      "white_b": {
+        "name": "Weißabgleich Blau"
+      },
+      "ppi_zones": {
+        "name": "DRM-Fallback Messzonen"
+      },
+      "ppi_settle_ms": {
+        "name": "DRM-Fallback Wartezeit"
+      }
+    },
+    "select": {
+      "map_reverse": {
+        "name": "LED-Laufrichtung",
+        "state": {
+          "clockwise": "Im Uhrzeigersinn",
+          "counter_clockwise": "Gegen den Uhrzeigersinn"
+        }
+      },
+      "hdr_mode": {
+        "name": "HDR-Modus",
+        "state": {
+          "sdr_bt709": "SDR (BT.709)",
+          "hdr_pq": "HDR (PQ)",
+          "auto": "Automatisch"
+        }
+      },
+      "signal_range": {
+        "name": "Signalbereich",
+        "state": {
+          "auto": "Automatisch",
+          "full": "Voll (0-255)",
+          "limited": "Begrenzt (16-235)"
+        }
+      },
+      "capture_backend": {
+        "name": "Capture-Backend",
+        "state": {
+          "video_plane": "Video-Plane",
+          "ppi": "DRM Hardware-Sampler (PPI)",
+          "file": "Datei-Capture"
+        }
+      }
+    },
+    "sensor": {
+      "window_fps": {
+        "name": "Capture-FPS"
+      },
+      "capture_ok": {
+        "name": "Erfolgreiche Captures"
+      },
+      "capture_fail": {
+        "name": "Fehlgeschlagene Captures"
+      },
+      "consecutive_fail": {
+        "name": "Aufeinanderfolgende Fehler"
+      },
+      "mean_capture_ms": {
+        "name": "Mittlere Capture-Dauer"
+      },
+      "wled_sent_ok": {
+        "name": "Gesendete WLED-Pakete"
+      },
+      "wled_sent_fail": {
+        "name": "Fehlgeschlagene WLED-Pakete"
+      },
+      "zone_count": {
+        "name": "Aktive Zonen"
+      },
+      "active_band_px": {
+        "name": "Aktive Randtiefe"
+      },
+      "zone_layout": {
+        "name": "Zonen-Layout"
+      },
+      "backend_active": {
+        "name": "Aktives Capture-Backend"
+      },
+      "signal_info": {
+        "name": "Signalerkennung"
+      },
+      "power_state": {
+        "name": "TV-Betriebszustand"
+      },
+      "last_status": {
+        "name": "Letzter Capture-Status"
+      },
+      "active_bars": {
+        "name": "Aktiver Bildbereich"
+      },
+      "uptime": {
+        "name": "App-Laufzeit"
+      }
+    },
+    "switch": {
+      "output_enabled": {
+        "name": "Ambilight-Ausgabe"
+      },
+      "test_pattern": {
+        "name": "4-Kanten-Testmuster"
+      },
+      "paused": {
+        "name": "Capture pausieren"
+      },
+      "bars": {
+        "name": "Schwarzbalken-Erkennung"
+      },
+      "bar_rows": {
+        "name": "Letterbox-Balken erkennen"
+      },
+      "edge_top": {
+        "name": "Obere Kante aktiv"
+      },
+      "edge_right": {
+        "name": "Rechte Kante aktiv"
+      },
+      "edge_bottom": {
+        "name": "Untere Kante aktiv"
+      },
+      "edge_left": {
+        "name": "Linke Kante aktiv"
+      },
+      "adaptive_gamma": {
+        "name": "Adaptives Gamma"
+      },
+      "hdr_linear": {
+        "name": "Linear-Light HDR-Pipeline"
+      },
+      "gamut": {
+        "name": "BT.2020 nach BT.709 Farbraum-Mapping"
+      }
+    },
+    "text": {
+      "wled_ip": {
+        "name": "WLED IP-Adresse"
+      }
+    }
+  },
+  "services": {
+    "set_config": {
+      "name": "Konfiguration setzen",
+      "description": "Aktualisiert atomar einen oder mehrere flache TizenAmbilight-Konfigurationsschlüssel auf dem TV und speichert sie in settings.json.",
+      "fields": {
+        "entry_id": {
+          "name": "TizenAmbilight-Gerät",
+          "description": "Optionale Integrationsinstanz, falls mehrere Fernseher eingerichtet sind."
+        },
+        "settings": {
+          "name": "Einstellungen",
+          "description": "Flaches Schlüssel-Wert-Objekt mit primitiven Konfigurationsparametern (Zeichenkette, Zahl oder Wahrheitswert)."
+        }
+      }
+    },
+    "send_action": {
+      "name": "Aktion ausführen",
+      "description": "Löst eine sofortige Steuerungsaktion in der TizenAmbilight-TV-App aus.",
+      "fields": {
+        "entry_id": {
+          "name": "TizenAmbilight-Gerät",
+          "description": "Optionale Integrationsinstanz, falls mehrere Fernseher eingerichtet sind."
+        },
+        "action": {
+          "name": "Aktion",
+          "description": "Auszuführende Aktion auf der TV-App."
+        }
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "pause": "Capture pausieren",
+        "run": "Capture fortsetzen",
+        "test_on": "4-Kanten-Testmuster aktivieren",
+        "test_off": "4-Kanten-Testmuster deaktivieren",
+        "blackout": "LEDs ausschalten (Blackout)",
+        "reset_config": "Einstellungen zurücksetzen"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Verbindung zu TizenAmbilight fehlgeschlagen: {error}"
+    },
+    "api_error": {
+      "message": "TizenAmbilight API-Fehler: {error}"
+    },
+    "entry_not_found": {
+      "message": "TizenAmbilight-Eintrag {entry_id} wurde nicht gefunden oder ist nicht geladen."
+    },
+    "no_active_entry": {
+      "message": "Keine geladene TizenAmbilight-Integration verfügbar."
+    },
+    "multiple_entries": {
+      "message": "Mehrere TizenAmbilight-Instanzen sind geladen; bitte entry_id angeben."
+    },
+    "invalid_settings": {
+      "message": "Ungültige TizenAmbilight-Einstellungen: {error}"
+    },
+    "invalid_ipv4": {
+      "message": "\"{value}\" ist keine gültige IPv4-Adresse."
     }
   }
 }
