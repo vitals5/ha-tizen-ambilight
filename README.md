@@ -9,7 +9,7 @@
 <h1 align="center">TizenAmbilight for Home Assistant</h1>
 
 <p align="center">
-  <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg?style=for-the-badge" alt="Home Assistant Marketplace"></a>
   <a href="https://github.com/vitals5/ha-tizen-ambilight/actions/workflows/hassfest.yml"><img src="https://img.shields.io/github/actions/workflow/status/vitals5/ha-tizen-ambilight/hassfest.yml?branch=main&label=hassfest&style=for-the-badge" alt="hassfest"></a>
   <a href="https://github.com/vitals5/ha-tizen-ambilight/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/vitals5/ha-tizen-ambilight/validate.yml?branch=main&label=HACS%20Validate&style=for-the-badge" alt="HACS Validate"></a>
   <a href="https://github.com/vitals5/ha-tizen-ambilight/blob/main/LICENSE"><img src="https://img.shields.io/github/license/vitals5/ha-tizen-ambilight?style=for-the-badge" alt="License"></a>
@@ -28,7 +28,7 @@
 
 * A Samsung Tizen Smart TV running **[vitals5/TizenAmbilight](https://github.com/vitals5/TizenAmbilight)** (build **v16** or newer) with the embedded HTTP REST API enabled (default port **`8765`**).
 * A **WLED** controller on the same local network.
-* **Home Assistant `2026.3.0`** or newer.
+* **Home Assistant `2026.3.0`** or newer (with built-in **Marketplace** starting in **`2026.11`**).
 
 ---
 
@@ -51,14 +51,17 @@
 
 ## Installation
 
-### Option 1: HACS (Custom Repository)
+### Option 1: Home Assistant Marketplace (Custom Repository)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vitals5&repository=ha-tizen-ambilight&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vitals5&repository=ha-tizen-ambilight&category=integration)
 
-1. Open **HACS** in Home Assistant → **Integrations** → menu (`⋮`) → **Custom repositories**.
-2. Add `https://github.com/vitals5/ha-tizen-ambilight` with category **Integration**.
-3. Search for **TizenAmbilight** and click **Download**.
-4. Restart Home Assistant.
+1. Go to **Settings → Marketplace** in Home Assistant (connect your GitHub account if prompted).
+2. In the upper-right corner, select **Add from link**.
+3. Under **GitHub link**, enter `https://github.com/vitals5/ha-tizen-ambilight` (or `vitals5/ha-tizen-ambilight`) and select **Add** (if prompted for **Type**, select **Integration**).
+4. Select **TizenAmbilight** in the Marketplace list, install it, and restart Home Assistant if prompted.
+
+> [!NOTE]
+> Running **Home Assistant `2026.3`–`2026.10`**? Add `https://github.com/vitals5/ha-tizen-ambilight` as a custom **Integration** repository in legacy **HACS**.
 
 ### Option 2: Manual Installation
 
